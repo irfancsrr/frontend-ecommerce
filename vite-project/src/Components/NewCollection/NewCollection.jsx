@@ -11,7 +11,7 @@ const NewCollection = () => {
 
   useEffect(()=>{
 
-    fetch('http://localhost:4000/newcollectioned').then((response)=>response.json()).then((data)=>setNew_collection(data))
+    fetch('https://back-end-1gp5.onrender.com/newcollectioned').then((response)=>response.json()).then((data)=>setNew_collection(data))
 
   },[])
 

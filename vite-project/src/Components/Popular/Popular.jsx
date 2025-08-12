@@ -9,7 +9,7 @@ const Popular = () => {
   const [popularProducts, setPopularProducts] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:4000/popularinmen").then((response) =>
+    fetch("https://back-end-1gp5.onrender.com/popularinmen").then((response) =>
       response.json().then((data) => setPopularProducts(data))
     );
   }, []);
