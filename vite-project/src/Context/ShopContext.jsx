@@ -14,12 +14,12 @@ const getDefaultCart = () => {
 const ShopContextProvider = (props) => {
   const [allproduct, setAllProduct] = useState([]);
   const [cartItems, setCartItems] = useState(getDefaultCart());
-
+  const [isLoggedIn,setIsLoggedIn]=useState(false);
+  
   useEffect(() => {
     fetch("https://back-end-1gp5.onrender.com/allproducts")
       .then((response) => response.json())
       .then((data) => setAllProduct(data));
-
       if(localStorage.getItem('auth-token')){
         fetch('https://back-end-1gp5.onrender.com/getcart',{
           method:'POST',
@@ -29,14 +29,15 @@ const ShopContextProvider = (props) => {
             "Content-Type":"application/json",
           },
           body:"",
-        }).then((response)=>response.json()).then((data)=>setCartItems(data));
+        }).then((response)=>response.json()).then((data)=>{setCartItems(data); });
       }
 
-  }, []);
+  }, [isLoggedIn]);
 
   const addToCart = (itemId) => {
     setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] + 1 }));
     if (localStorage.getItem("auth-token")) {
+      // console.log(localStorage.getItem("auth-token"));
       fetch("https://back-end-1gp5.onrender.com/addtocart", {
         method: "POST",
         headers: {
@@ -98,6 +99,7 @@ const ShopContextProvider = (props) => {
     getTotalCartAmount,
     allproduct,
     cartItems,
+    setIsLoggedIn,
     addToCart,
     removeFromCart,
   };

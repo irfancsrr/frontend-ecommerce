@@ -16,7 +16,7 @@ const NewCollection = () => {
   },[])
 
   return (
-    <div className="NewCollection-main-container">
+    <div id="NewCollection" className="NewCollection-main-container">
       <h1>NEW COLLECTIONS</h1>
       <hr/>
       <div className="collections">

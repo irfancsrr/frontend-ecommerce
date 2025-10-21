@@ -7,7 +7,13 @@
   background: #e2e2e2;
   border: 0;
 }
+.proceedToCheckout{
+  transition: transform 0.2s ease-in-out; 
 
+}
+.proceedToCheckout:active{
+  transform: scale(0.78);
+}
 .Cartitem-format-main {
   display: grid;
   grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr 1fr;

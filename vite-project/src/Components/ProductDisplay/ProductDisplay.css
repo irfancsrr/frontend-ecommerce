@@ -1,6 +1,7 @@
 .productdisplay-main-container {
   display: flex;
   margin: 0px 100px;
+  overflow: hidden;
 }
 
 .productdisplay-left {
